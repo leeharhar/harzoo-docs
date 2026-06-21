@@ -11,9 +11,11 @@
 
     **Step 2. 在源码文件夹中打开终端**
 
-    在 `harzoo-main` 文件夹内的空白处右键 → 选择「在终端中打开」。（*Windows 10：按住 **Shift** 键再在空白处右键 → 选择「在此处打开 PowerShell 窗口」。*）
+    在 `harzoo-main` 文件夹内的空白处右键 → 选择「在终端中打开」。
 
-    ps：若出现双层`harzoo-main`，则选择含有`pyproject.toml`的。
+    Note：若出现双层`harzoo-main`，则选择含有`pyproject.toml`的。
+
+    Note：若Windows 10，则按住 **Shift** 键再在空白处右键 → 选择「在此处打开 PowerShell 窗口」。
 
     **Step 3. 检查 Python 是否已安装**
 
@@ -34,7 +36,7 @@
     python -m pip install -e . -i https://pypi.tuna.tsinghua.edu.cn/simple
     ```
 
-    这一步类似给 Harzoo 建快捷方式，并会自动下载安装它运行所需的配套组件。以后在终端输入 `harzoo` 就能启动。请勿删除 `harzoo-main` 源码文件夹。
+    Note：这一步会自动下载安装运行 Harzoo 所需的依赖软件包。且会为 Harzoo源码文件 建立快捷方式，以后在终端输入 `harzoo` 就能启动。请勿删除 `harzoo-main` 源码文件夹。
 
     **Step 5. 启动**
 
@@ -93,7 +95,7 @@
     python3 -m pip install -e . -i https://pypi.tuna.tsinghua.edu.cn/simple
     ```
 
-    这一步类似给 Harzoo 建快捷方式，并会自动下载安装它运行所需的配套组件。以后在终端输入 `harzoo` 就能启动。请勿删除 `harzoo-main` 源码文件夹。
+    Note：这一步会自动下载安装运行 Harzoo 所需的依赖软件包。且会为 Harzoo源码文件 建立快捷方式，以后在终端输入 `harzoo` 就能启动。请勿删除 `harzoo-main` 源码文件夹。
 
     **Step 5. 启动**
 
