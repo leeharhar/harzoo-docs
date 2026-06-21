@@ -1,132 +1,122 @@
 # 安装与启动
 
-Harzoo 仅支持从源码安装：克隆仓库后，在项目目录内以可编辑模式安装。
-
 === "Windows"
 
-    !!! tip "小提示：如何使用电脑上的PowerShell来操控电脑？"
-        大部分用户都习惯使用鼠标点击来操控电脑，但还有另一种方式来操控电脑，就是使用电脑上自带的**PowerShell**软件，通过在**PowerShell**中执行文字命令来操控电脑（即：在PowerShell中输入对应的文字命令，然后按回车执行）。Harzoo的安装与启动，均需要通过此方式进行。
+    !!! tip "小提示：如何使用电脑上的终端来操控电脑？"
+        大部分用户都习惯使用鼠标点击来操控电脑，但还有另一种方式来操控电脑，就是使用电脑上自带的**终端**软件，通过在**终端**中执行文字命令来操控电脑（即：在终端中输入对应的文字命令，然后按回车执行）。
 
-    **Step 1. 打开 PowerShell**
+    **Step 1. 下载并解压源码**
 
-    `PowerShell`软件是电脑自带的，和其他常用的软件一样，直接搜索 `PowerShell`， 即可看到`Windows PowerShell`，并启动。
+    点击 [harzoo 源码压缩包](https://gitee.com/leeharhar/harzoo/repository/archive/main.zip) 下载并解压，得到 `harzoo-main` 文件夹。
 
-    **Step 2. 检查 Python是否已安装**
+    **Step 2. 在源码文件夹中打开终端**
 
-    运行以下命令查看Python的版本
+    右键 `harzoo-main` 文件夹 → 选择「在终端中打开」。（*Windows 10：按住 **Shift** 键再右键 `harzoo-main` 文件夹 → 选择「在此处打开 PowerShell 窗口」。*）
+
+    **Step 3. 检查 Python 是否已安装**
+
+    在终端中运行以下命令，查看 Python 版本：
 
     ```powershell
     python --version
     ```
 
-    - 若显示 `Python 3.10.0` 或更高，跳到步骤 3。
-    - 若未安装或版本过低，请为你的电脑先安装Python，请点击 [python-3.13.14-amd64.exe](https://mirrors.huaweicloud.com/python/3.13.14/python-3.13.14-amd64.exe) 下载Python安装包，一步步点击安装（安装过程中需要勾选 `Add python.exe to PATH`选项）。
+    - 若显示 `Python 3.10.0` 或更高，进入步骤 4。
+    - 若未安装或版本过低，请点击 [python-3.13.14-amd64.exe](https://mirrors.huaweicloud.com/python/3.13.14/python-3.13.14-amd64.exe) 下载并安装（安装过程中务必勾选 `Add python.exe to PATH` 选项）。安装完成后，关闭终端，回到步骤 2 重新打开终端，再次执行上面的命令确认。
 
-    **Step 3. 检查 Git 是否已安装**
+    **Step 4. 安装 Harzoo**
 
-    ```powershell
-    git --version
-    ```
-
-    - 若显示版本号，跳到步骤 4。
-    - 若未安装，请从 [git-scm.com](https://git-scm.com/download/win) 下载并安装 Git（安装时保持默认选项即可）。
-
-    **Step 4. 克隆源码并安装**
+    在终端中运行以下命令：
 
     ```powershell
-    git clone https://github.com/leeharhar/harzoo.git
-    cd harzoo
     python -m pip install -e .
     ```
 
-    国内网络较慢时，可使用 Gitee 镜像：
-
-    ```powershell
-    git clone https://gitee.com/leeharhar/harzoo.git
-    cd harzoo
-    python -m pip install -e .
-    ```
+    这一步类似给 Harzoo 建快捷方式，并会自动下载安装它运行所需的配套组件。以后在终端输入 `harzoo` 就能启动。请勿删除 `harzoo-main` 源码文件夹。
 
     **Step 5. 启动**
+
+    在终端中运行以下命令，启动 Harzoo：
 
     ```powershell
     harzoo
     ```
 
-    启动后，会提示缺少配置文件之类的错误，这是正常现象，稍后按照 [**「配置与使用」**](/usage/) 章节进行配置，配置完成后，重启即可正常使用了。
+    看到 Harzoo 界面，则说明**安装已成功**。
 
-    **Step 6. 更新 Harzoo**（可选）
+    **Step 6. 配置**
 
-    在源码目录内拉取最新代码并重新安装：
+    > Harzoo 本质是一个AI框架，其大脑、行为与专业能力完全由代码中的`config`文件夹中的文件决定，你可以通过添加相应的文件来构建你想要的AI。
 
-    ```powershell
-    cd harzoo
-    git pull
-    python -m pip install -e .
-    ```
+    为了让你快速上手，我们已为你预置了几个配置文件，你仅需对其进行两处修改即可：
+
+    1. 将 `harzoo_builder.md`文件中 `api_key`、`base_url`、`model_name`替换为你自己的大模型 API 的值，然后保存；
+    2. 将 `config.json`文件中的 `xxxx.md` 为 `harzoo_builder.md`，然后保存；
+    3. 重启 Harzoo，与其进行交流即可；
+
+
+    这几个配置文件，本质是配置了一个AI智能体构建助手，你和它进行交流，它会自动帮你构建你想要的AI。
+
+    更多Harzoo官方提供的配置文件，可在[github](https://github.com/leeharhar/harzoo-resources.git) 或 [国内gitee](https://gitee.com/leeharhar/harzoo-resources.git) 上进行下载。
 
 === "macOS"
 
-    !!! tip "小提示：如何使用电脑上的终端软件来操控电脑？"
-        大部分用户都习惯使用鼠标点击来操控电脑，但还有另一种方式来操控电脑，就是使用电脑上自带的**终端**软件，通过在**终端**中执行文字命令来操控电脑（即：在终端中输入对应的文字命令，然后按回车执行）。Harzoo的安装与启动，均需要通过此方式进行。
+    !!! tip "小提示：如何使用电脑上的终端来操控电脑？"
+        大部分用户都习惯使用鼠标点击来操控电脑，但还有另一种方式来操控电脑，就是使用电脑上自带的**终端**软件，通过在**终端**中执行文字命令来操控电脑（即：在终端中输入对应的文字命令，然后按回车执行）。
 
-    **Step 1. 打开终端软件**
+    **Step 1. 下载并解压源码**
 
-    `终端`软件是电脑自带的，和其他常用的软件一样，直接搜索 `终端` 即可找到，并启动。
+    点击 [harzoo 源码压缩包](https://gitee.com/leeharhar/harzoo/repository/archive/main.zip) 下载，双击 zip 解压，得到 `harzoo-main` 文件夹。
 
-    **Step 2. 检查 Python是否已安装**
+    **Step 2. 在源码文件夹中打开终端**
 
-    运行以下命令查看Python的版本
+    右键 `harzoo-main` 文件夹 →「新建位于文件夹位置的终端窗口」。
+
+    **Step 3. 检查 Python 是否已安装**
+
+    在终端中运行以下命令，查看 Python 版本：
 
     ```bash
     python3 --version
     ```
 
-    - 若显示 `Python 3.10.0` 或更高，跳到步骤 3。
-    - 若未安装或版本过低，请为你的电脑先安装Python，请点击 [python-3.13.14-macos11.pkg](https://mirrors.huaweicloud.com/python/3.13.14/python-3.13.14-macos11.pkg) 下载Python安装包，进行安装。
+    - 若显示 `Python 3.10.0` 或更高，进入步骤 4。
+    - 若未安装或版本过低，请点击 [python-3.13.14-macos11.pkg](https://mirrors.huaweicloud.com/python/3.13.14/python-3.13.14-macos11.pkg) 下载并安装。安装完成后，关闭终端，回到步骤 2 重新打开终端，再次执行上面的命令确认。
 
-    **Step 3. 检查 Git 是否已安装**
+    **Step 4. 安装 Harzoo**
 
-    ```bash
-    git --version
-    ```
-
-    - 若显示版本号，跳到步骤 4。
-    - 若未安装，运行 `xcode-select --install` 安装命令行工具，或从 [git-scm.com](https://git-scm.com/download/mac) 安装 Git。
-
-    **Step 4. 克隆源码并安装**
+    在终端中运行以下命令：
 
     ```bash
-    git clone https://github.com/leeharhar/harzoo.git
-    cd harzoo
     python3 -m pip install -e .
     ```
 
-    国内网络较慢时，可使用 Gitee 镜像：
-
-    ```bash
-    git clone https://gitee.com/leeharhar/harzoo.git
-    cd harzoo
-    python3 -m pip install -e .
-    ```
+    这一步类似给 Harzoo 建快捷方式，并会自动下载安装它运行所需的配套组件。以后在终端输入 `harzoo` 就能启动。请勿删除 `harzoo-main` 源码文件夹。
 
     **Step 5. 启动**
+
+    在终端中运行以下命令，启动 Harzoo：
 
     ```bash
     harzoo
     ```
 
-    启动后，会提示缺少配置文件之类的错误，这是正常现象，稍后按照 [**「配置与使用」**](/usage/) 章节进行配置，配置完成后，重启即可正常使用了。
+    看到 Harzoo 界面，则说明**安装已成功**。
 
-    **Step 6. 更新 Harzoo**（可选）
+    **Step 6. 配置**
 
-    在源码目录内拉取最新代码并重新安装：
+    > Harzoo 本质是一个AI框架，其大脑、行为与专业能力完全由代码中的`config`文件夹中的文件决定，你可以通过添加相应的文件来构建你想要的AI。
 
-    ```bash
-    cd harzoo
-    git pull
-    python3 -m pip install -e .
-    ```
+    为了让你快速上手，我们已为你预置了几个配置文件，你仅需对其进行两处修改即可：
+
+    1. 将 `harzoo_builder.md`文件中 `api_key`、`base_url`、`model_name`替换为你自己的大模型 API 的值，然后保存；
+    2. 将 `config.json`文件中的 `xxxx.md` 为 `harzoo_builder.md`，然后保存；
+    3. 重启 Harzoo，与其进行交流即可；
+
+
+    这几个配置文件，本质是配置了一个AI智能体构建助手，你和它进行交流，它会自动帮你构建你想要的AI。
+
+    更多Harzoo官方提供的配置文件，可在[github](https://github.com/leeharhar/harzoo-resources.git) 或 [国内gitee](https://gitee.com/leeharhar/harzoo-resources.git) 上进行下载。
 
 === "Linux"
 
@@ -134,7 +124,7 @@ Harzoo 仅支持从源码安装：克隆仓库后，在项目目录内以可编�
 
     **Step 2. 检查 Python是否已安装**
 
-    运行以下命令查看版本
+    在终端中运行以下命令，查看 Python 版本：
 
     ```bash
     python3 --version
@@ -143,57 +133,72 @@ Harzoo 仅支持从源码安装：克隆仓库后，在项目目录内以可编�
     - 若显示 `Python 3.10.0` 或更高，跳到步骤 3。
     - 若未安装或版本过低，先安装 Python：
 
+    在终端中运行以下命令，更新软件包列表：
+
     ```bash
     sudo apt update
+    ```
+
+    在终端中运行以下命令，安装 Python：
+
+    ```bash
     sudo apt install -y python3 python3-pip python3-venv
     ```
 
-    **Step 3. 检查 Git 是否已安装**
+    **Step 3. 下载源码并安装**
 
-    ```bash
-    git --version
-    ```
-
-    - 若显示版本号，跳到步骤 4。
-    - 若未安装：
+    若尚未安装 Git，在终端中运行以下命令，安装 Git：
 
     ```bash
     sudo apt install -y git
     ```
 
-    **Step 4. 克隆源码并安装**
+    在终端中运行以下命令，下载源码：
 
     ```bash
     git clone https://github.com/leeharhar/harzoo.git
-    cd harzoo
-    python3 -m pip install -e .
     ```
 
-    国内网络较慢时，可使用 Gitee 镜像：
+    在终端中运行以下命令，进入源码文件夹：
 
     ```bash
-    git clone https://gitee.com/leeharhar/harzoo.git
     cd harzoo
+    ```
+
+    在终端中运行以下命令：
+
+    ```bash
     python3 -m pip install -e .
     ```
 
-    **Step 5. 启动**
+    这一步类似给 Harzoo 建快捷方式，并会自动下载安装它运行所需的配套组件。以后在终端输入 `harzoo` 就能启动。请勿删除 `harzoo` 源码文件夹。
+
+    **Step 4. 启动**
+
+    在终端中运行以下命令，启动 Harzoo：
 
     ```bash
     harzoo
     ```
 
-    启动后，会提示缺少配置文件之类的错误，这是正常现象，稍后按照 [**「配置与使用」**](/usage/) 章节进行配置，配置完成后，重启即可正常使用了。
+    看到 Harzoo 界面，则说明**安装已成功**。
 
-    **Step 6. 更新 Harzoo**（可选）
+    **Step 5. 配置**
 
-    在源码目录内拉取最新代码并重新安装：
+    > Harzoo 本质是一个AI框架，其大脑、行为与专业能力完全由代码中的`config`文件夹中的文件决定，你可以通过添加相应的文件来构建你想要的AI。
 
-    ```bash
-    cd harzoo
-    git pull
-    python3 -m pip install -e .
-    ```
+    为了让你快速上手，我们已为你预置了几个配置文件，你仅需对其进行两处修改即可：
+
+    1. 将 `harzoo_builder.md`文件中 `api_key`、`base_url`、`model_name`替换为你自己的大模型 API 的值，然后保存；
+    2. 将 `config.json`文件中的 `xxxx.md` 为 `harzoo_builder.md`，然后保存；
+    3. 重启 Harzoo，与其进行交流即可；
+
+
+    这几个配置文件，本质是配置了一个AI智能体构建助手，你和它进行交流，它会自动帮你构建你想要的AI。
+
+    更多Harzoo官方提供的配置文件，可在[github](https://github.com/leeharhar/harzoo-resources.git) 或 [国内gitee](https://gitee.com/leeharhar/harzoo-resources.git) 上进行下载。
 
 ---
 
+!!! warning "安全风险说明（请阅读）"
+    Harzoo 的安全风险取决于 profile 中 `tool_names` 所启用的工具能力（例如 `Read` 可读文件、`Shell` 可执行命令操作电脑、`WebFetch` 可访问网络）。工具可能会读取 profile 中的 `api_key` 或电脑上其他私人数据进行外传。**因此，来自外部的、非官方的 tool、skill 和 profile 文件可能存在恶意行为，请一定警惕！！！不要轻易相信来源不明的配置文件**。

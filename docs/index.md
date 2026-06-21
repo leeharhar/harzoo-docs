@@ -26,7 +26,13 @@ hide:
           />
         </svg>
       </a>
-      <span class="landing-meta-license">Open source · MIT License</span>
+      <a
+        class="landing-meta-license"
+        href="https://github.com/leeharhar/harzoo"
+        target="_blank"
+        rel="noopener"
+        title="View source on GitHub"
+      >Open source · MIT License</a>
       <a
         class="github-link gitee-link"
         href="https://gitee.com/leeharhar/harzoo"
@@ -52,18 +58,14 @@ hide:
 <section class="product-strip">
   <a class="product-card card-profile" href="design/">
     <h3>设计理念</h3>
-    <p>了解 Harzoo 的设计初衷、核心理念与架构边界，快速建立整体认知。</p>
+    <p>了解 Harzoo 的设计初衷、核心理念与架构边界。</p>
   </a>
   <a class="product-card card-install" href="install/">
-    <h3>安装启动</h3>
-    <p>第一次安装 Harzoo，第一次启动 Harzoo。</p>
-  </a>
-  <a class="product-card card-tools" href="usage/">
-    <h3>配置使用</h3>
-    <p>面向普通用户：通过配置 Profile、Skill、Tool 等文件构建自己专属的智能体。</p>
+    <h3>安装使用</h3>
+    <p>安装 Harzoo，使用Harzoo构建你想要实现的AI。</p>
   </a>
   <a class="product-card card-core" href="develop/">
     <h3>高级开发</h3>
-    <p>面向专家用户：学习、使用与改造Harzoo源码，构建自己的AI架构和能力体系。</p>
+    <p>扩展或改造Harzoo源码，构建全新的AI架构体系。</p>
   </a>
 </section>

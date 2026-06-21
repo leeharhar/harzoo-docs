@@ -2,24 +2,6 @@
 
 Harzoo 是一个简单的、灵活的、开源的由大语言模型驱动的 AI 框架，由 Python 语言实现，你几乎可以对源代码进行任意想法的使用与改造。
 
-框架源码：[github.com/leeharhar/harzoo](https://github.com/leeharhar/harzoo)
-
-## 从源码安装
-
-```bash
-git clone https://github.com/leeharhar/harzoo.git
-cd harzoo
-python3 -m pip install -e .
-```
-
-更新源码：
-
-```bash
-cd harzoo
-git pull
-python3 -m pip install -e .
-```
-
 ## 高级封装用法
 
 ```python
