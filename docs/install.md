@@ -7,11 +7,13 @@
 
     **Step 1. 下载并解压源码**
 
-    点击 [harzoo 源码压缩包](https://gitee.com/leeharhar/harzoo/repository/archive/main.zip) 下载并解压，得到 `harzoo-main` 文件夹。
+    点击 [harzoo 源码压缩包](https://gitee.com/leeharhar/harzoo/repository/archive/main.zip) 下载，并解压，得到 `harzoo-main` 文件夹。
 
     **Step 2. 在源码文件夹中打开终端**
 
-    右键 `harzoo-main` 文件夹 → 选择「在终端中打开」。（*Windows 10：按住 **Shift** 键再右键 `harzoo-main` 文件夹 → 选择「在此处打开 PowerShell 窗口」。*）
+    在 `harzoo-main` 文件夹内的空白处右键 → 选择「在终端中打开」。（*Windows 10：按住 **Shift** 键再在空白处右键 → 选择「在此处打开 PowerShell 窗口」。*）
+
+    ps：若出现双层`harzoo-main`，则选择含有`pyproject.toml`的。
 
     **Step 3. 检查 Python 是否已安装**
 
@@ -29,7 +31,7 @@
     在终端中运行以下命令：
 
     ```powershell
-    python -m pip install -e .
+    python -m pip install -e . -i https://pypi.tuna.tsinghua.edu.cn/simple
     ```
 
     这一步类似给 Harzoo 建快捷方式，并会自动下载安装它运行所需的配套组件。以后在终端输入 `harzoo` 就能启动。请勿删除 `harzoo-main` 源码文件夹。
@@ -66,7 +68,7 @@
 
     **Step 1. 下载并解压源码**
 
-    点击 [harzoo 源码压缩包](https://gitee.com/leeharhar/harzoo/repository/archive/main.zip) 下载，双击 zip 解压，得到 `harzoo-main` 文件夹。
+    点击 [harzoo 源码压缩包](https://gitee.com/leeharhar/harzoo/repository/archive/main.zip) 下载，并双击解压，得到 `harzoo-main` 文件夹。
 
     **Step 2. 在源码文件夹中打开终端**
 
@@ -88,7 +90,7 @@
     在终端中运行以下命令：
 
     ```bash
-    python3 -m pip install -e .
+    python3 -m pip install -e . -i https://pypi.tuna.tsinghua.edu.cn/simple
     ```
 
     这一步类似给 Harzoo 建快捷方式，并会自动下载安装它运行所需的配套组件。以后在终端输入 `harzoo` 就能启动。请勿删除 `harzoo-main` 源码文件夹。
@@ -168,7 +170,7 @@
     在终端中运行以下命令：
 
     ```bash
-    python3 -m pip install -e .
+    python3 -m pip install -e . -i https://pypi.tuna.tsinghua.edu.cn/simple
     ```
 
     这一步类似给 Harzoo 建快捷方式，并会自动下载安装它运行所需的配套组件。以后在终端输入 `harzoo` 就能启动。请勿删除 `harzoo` 源码文件夹。
