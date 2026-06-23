@@ -54,8 +54,8 @@
 
     为了让你快速上手，我们已为你预置了几个配置文件，你仅需对其进行两处修改即可：
 
-    1. 将 `harzoo_builder.md`文件中 `api_key`、`base_url`、`model_name`替换为你自己的大模型 API 的值，然后保存；
-    2. 将 `config.json`文件中的 `xxxx.md` 为 `harzoo_builder.md`，然后保存；
+    1. 将 `ai_builder.md`文件中 `api_key`、`base_url`、`model_name`替换为你自己的大模型 API 的值，然后保存；
+    2. 将 `config.json`文件中的 `xxxx.md` 为 `ai_builder.md`，然后保存；
     3. 重启 Harzoo，与其进行交流即可；
 
 
@@ -113,8 +113,8 @@
 
     为了让你快速上手，我们已为你预置了几个配置文件，你仅需对其进行两处修改即可：
 
-    1. 将 `harzoo_builder.md`文件中 `api_key`、`base_url`、`model_name`替换为你自己的大模型 API 的值，然后保存；
-    2. 将 `config.json`文件中的 `xxxx.md` 为 `harzoo_builder.md`，然后保存；
+    1. 将 `ai_builder.md`文件中 `api_key`、`base_url`、`model_name`替换为你自己的大模型 API 的值，然后保存；
+    2. 将 `config.json`文件中的 `xxxx.md` 为 `ai_builder.md`，然后保存；
     3. 重启 Harzoo，与其进行交流即可；
 
 
@@ -193,8 +193,8 @@
 
     为了让你快速上手，我们已为你预置了几个配置文件，你仅需对其进行两处修改即可：
 
-    1. 将 `harzoo_builder.md`文件中 `api_key`、`base_url`、`model_name`替换为你自己的大模型 API 的值，然后保存；
-    2. 将 `config.json`文件中的 `xxxx.md` 为 `harzoo_builder.md`，然后保存；
+    1. 将 `ai_builder.md`文件中 `api_key`、`base_url`、`model_name`替换为你自己的大模型 API 的值，然后保存；
+    2. 将 `config.json`文件中的 `xxxx.md` 为 `ai_builder.md`，然后保存；
     3. 重启 Harzoo，与其进行交流即可；
 
 
