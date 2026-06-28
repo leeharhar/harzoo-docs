@@ -50,7 +50,10 @@ hide:
   </div>
   <div class="landing-taglines">
     <p class="landing-tagline">
-      Create your domain AI. Your app for the AI era.
+      Create your own AI.
+    </p>
+    <p class="landing-subtagline">
+      Use Harzoo, understand any AI product.
     </p>
   </div>
 </section>
