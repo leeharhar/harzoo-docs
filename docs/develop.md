@@ -18,6 +18,7 @@ harzoo_user/
 
 - **`prepare_config_paths(user_root)`** / **`start(user_root)`** 接受的是 **`harzoo_user` 目录路径**（内含 `config/` 与 `data/`），不是单独的 `config/` 文件夹。
 - Profile 中 `api_key`、`base_url`、`model_name` 等字段应使用占位符名（如 `MAIN_API_KEY`）；在 **`config.json`** 的 `placeholder_values` 里填写真实取值。
+- 仓库自带的 **`config.json`** 默认 `startup_profile` 为 **`config_builder.md`**（Harzoo 配置构建师），并预置 `MAIN_API_KEY`、`MAIN_BASE_URL`、`MAIN_MODEL_NAME` 三个占位符键，需改为你自己的大模型连接信息。
 - 仍支持旧版扁平布局：若传入的路径本身含有 `config.json`，会按该目录作为 `config_root` 解析（不推荐新部署使用）。
 
 ## 高级封装用法

@@ -64,9 +64,9 @@
     >
     > Profile 的 YAML 头里写**占位符名**（如 `MAIN_API_KEY`），真实 API Key、Base URL、模型名统一写在 **`harzoo_user/config/config.json`** 的 `placeholder_values` 中。
 
-    为快速上手，仓库已预置 AI 构建助手，你只需编辑 **`harzoo_user/config/config.json`**：
+    为快速上手，仓库已预置 **Harzoo 配置构建师**（`profiles/config_builder.md`），默认 `startup_profile` 已指向该角色。你只需编辑 **`harzoo_user/config/config.json`**：
 
-    1. 将 `startup_profile` 设为 `ai_builder.md`（若仍是占位名 `xxxx.md`）；
+    1. 确认 `startup_profile` 为 `config_builder.md`（若仍是占位名 `xxxx.md` 或其它旧文件名，请改为该值）；
     2. 在 `placeholder_values` 中填写大模型连接信息（键名需与 profile 中一致，预置角色通常使用）：
        - `MAIN_API_KEY`：API Key
        - `MAIN_BASE_URL`：兼容 OpenAI 的 API 地址
@@ -77,7 +77,7 @@
 
     ```json
     {
-      "startup_profile": "ai_builder.md",
+      "startup_profile": "config_builder.md",
       "placeholder_values": {
         "MAIN_API_KEY": "sk-your-api-key",
         "MAIN_BASE_URL": "https://api.example.com/v1",
@@ -86,10 +86,10 @@
     }
     ```
 
-    `profiles/ai_builder.md` 中的 `api_key`、`base_url`、`model_name` 请**保持**为 `MAIN_API_KEY` 等占位符，不要写入真实密钥。
+    `profiles/config_builder.md` 中的 `api_key`、`base_url`、`model_name` 请**保持**为 `MAIN_API_KEY` 等占位符，不要写入真实密钥。
 
 
-    这几个配置文件，本质是配置了一个AI智能体构建助手，你和它进行交流，它会自动帮你构建你想要的AI。
+    预置的 **配置构建师** 会通过读写 `harzoo_user/config/` 下的 profile、tool 等文件，与你对话并协助构建或优化基于 Harzoo 的智能体。
 
     更多官方 profile / tool / skill 可在 [GitHub](https://github.com/leeharhar/harzoo-resources) 或 [Gitee](https://gitee.com/leeharhar/harzoo-resources) 下载，复制到 **`harzoo_user/config/`** 下对应子目录（`profiles/`、`tools/`、`skills/`）。
 
@@ -153,9 +153,9 @@
     >
     > Profile 的 YAML 头里写**占位符名**（如 `MAIN_API_KEY`），真实 API Key、Base URL、模型名统一写在 **`harzoo_user/config/config.json`** 的 `placeholder_values` 中。
 
-    为快速上手，仓库已预置 AI 构建助手，你只需编辑 **`harzoo_user/config/config.json`**：
+    为快速上手，仓库已预置 **Harzoo 配置构建师**（`profiles/config_builder.md`），默认 `startup_profile` 已指向该角色。你只需编辑 **`harzoo_user/config/config.json`**：
 
-    1. 将 `startup_profile` 设为 `ai_builder.md`（若仍是占位名 `xxxx.md`）；
+    1. 确认 `startup_profile` 为 `config_builder.md`（若仍是占位名 `xxxx.md` 或其它旧文件名，请改为该值）；
     2. 在 `placeholder_values` 中填写大模型连接信息（键名需与 profile 中一致，预置角色通常使用）：
        - `MAIN_API_KEY`：API Key
        - `MAIN_BASE_URL`：兼容 OpenAI 的 API 地址
@@ -166,7 +166,7 @@
 
     ```json
     {
-      "startup_profile": "ai_builder.md",
+      "startup_profile": "config_builder.md",
       "placeholder_values": {
         "MAIN_API_KEY": "sk-your-api-key",
         "MAIN_BASE_URL": "https://api.example.com/v1",
@@ -175,10 +175,10 @@
     }
     ```
 
-    `profiles/ai_builder.md` 中的 `api_key`、`base_url`、`model_name` 请**保持**为 `MAIN_API_KEY` 等占位符，不要写入真实密钥。
+    `profiles/config_builder.md` 中的 `api_key`、`base_url`、`model_name` 请**保持**为 `MAIN_API_KEY` 等占位符，不要写入真实密钥。
 
 
-    这几个配置文件，本质是配置了一个AI智能体构建助手，你和它进行交流，它会自动帮你构建你想要的AI。
+    预置的 **配置构建师** 会通过读写 `harzoo_user/config/` 下的 profile、tool 等文件，与你对话并协助构建或优化基于 Harzoo 的智能体。
 
     更多官方 profile / tool / skill 可在 [GitHub](https://github.com/leeharhar/harzoo-resources) 或 [Gitee](https://gitee.com/leeharhar/harzoo-resources) 下载，复制到 **`harzoo_user/config/`** 下对应子目录（`profiles/`、`tools/`、`skills/`）。
 
@@ -263,9 +263,9 @@
     >
     > Profile 的 YAML 头里写**占位符名**（如 `MAIN_API_KEY`），真实 API Key、Base URL、模型名统一写在 **`harzoo_user/config/config.json`** 的 `placeholder_values` 中。
 
-    为快速上手，仓库已预置 AI 构建助手，你只需编辑 **`harzoo_user/config/config.json`**：
+    为快速上手，仓库已预置 **Harzoo 配置构建师**（`profiles/config_builder.md`），默认 `startup_profile` 已指向该角色。你只需编辑 **`harzoo_user/config/config.json`**：
 
-    1. 将 `startup_profile` 设为 `ai_builder.md`（若仍是占位名 `xxxx.md`）；
+    1. 确认 `startup_profile` 为 `config_builder.md`（若仍是占位名 `xxxx.md` 或其它旧文件名，请改为该值）；
     2. 在 `placeholder_values` 中填写大模型连接信息（键名需与 profile 中一致，预置角色通常使用）：
        - `MAIN_API_KEY`：API Key
        - `MAIN_BASE_URL`：兼容 OpenAI 的 API 地址
@@ -276,7 +276,7 @@
 
     ```json
     {
-      "startup_profile": "ai_builder.md",
+      "startup_profile": "config_builder.md",
       "placeholder_values": {
         "MAIN_API_KEY": "sk-your-api-key",
         "MAIN_BASE_URL": "https://api.example.com/v1",
@@ -285,10 +285,10 @@
     }
     ```
 
-    `profiles/ai_builder.md` 中的 `api_key`、`base_url`、`model_name` 请**保持**为 `MAIN_API_KEY` 等占位符，不要写入真实密钥。
+    `profiles/config_builder.md` 中的 `api_key`、`base_url`、`model_name` 请**保持**为 `MAIN_API_KEY` 等占位符，不要写入真实密钥。
 
 
-    这几个配置文件，本质是配置了一个AI智能体构建助手，你和它进行交流，它会自动帮你构建你想要的AI。
+    预置的 **配置构建师** 会通过读写 `harzoo_user/config/` 下的 profile、tool 等文件，与你对话并协助构建或优化基于 Harzoo 的智能体。
 
     更多官方 profile / tool / skill 可在 [GitHub](https://github.com/leeharhar/harzoo-resources) 或 [Gitee](https://gitee.com/leeharhar/harzoo-resources) 下载，复制到 **`harzoo_user/config/`** 下对应子目录（`profiles/`、`tools/`、`skills/`）。
 
