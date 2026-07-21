@@ -50,18 +50,48 @@
 
     **Step 6. 配置**
 
-    > Harzoo 本质是一个AI框架，其大脑、行为与专业能力完全由代码中的`config`文件夹中的文件决定，你可以通过添加相应的文件来构建你想要的AI。
+    > Harzoo 本质是一个 AI 框架，其大脑、行为与专业能力由 **`harzoo_user`** 目录下的配置决定。该目录与 Harzoo 源码同级（例如 `harzoo-main/harzoo_user`），结构如下：
+    >
+    > ```text
+    > harzoo_user/
+    > ├── config/
+    > │   ├── config.json       # 启动角色、API 等运行时取值
+    > │   ├── profiles/         # 智能体角色（*.md）
+    > │   ├── tools/            # 工具（*.py）
+    > │   └── skills/           # 技能（*.md 或子目录）
+    > └── data/                 # 运行时数据（缓存、业务产出等）
+    > ```
+    >
+    > Profile 的 YAML 头里写**占位符名**（如 `MAIN_API_KEY`），真实 API Key、Base URL、模型名统一写在 **`harzoo_user/config/config.json`** 的 `placeholder_values` 中。
 
-    为了让你快速上手，我们已为你预置了几个配置文件，你仅需对其进行两处修改即可：
+    为快速上手，仓库已预置 AI 构建助手，你只需编辑 **`harzoo_user/config/config.json`**：
 
-    1. 将 `ai_builder.md`文件中 `api_key`、`base_url`、`model_name`替换为你自己的大模型 API 的值，然后保存；
-    2. 将 `config.json`文件中的 `xxxx.md` 为 `ai_builder.md`，然后保存；
-    3. 重启 Harzoo，与其进行交流即可；
+    1. 将 `startup_profile` 设为 `ai_builder.md`（若仍是占位名 `xxxx.md`）；
+    2. 在 `placeholder_values` 中填写大模型连接信息（键名需与 profile 中一致，预置角色通常使用）：
+       - `MAIN_API_KEY`：API Key
+       - `MAIN_BASE_URL`：兼容 OpenAI 的 API 地址
+       - `MAIN_MODEL_NAME`：模型名称
+    3. 保存后重启 Harzoo，与其交流即可。
+
+    示例（请替换为你自己的值）：
+
+    ```json
+    {
+      "startup_profile": "ai_builder.md",
+      "placeholder_values": {
+        "MAIN_API_KEY": "sk-your-api-key",
+        "MAIN_BASE_URL": "https://api.example.com/v1",
+        "MAIN_MODEL_NAME": "your-model-name"
+      }
+    }
+    ```
+
+    `profiles/ai_builder.md` 中的 `api_key`、`base_url`、`model_name` 请**保持**为 `MAIN_API_KEY` 等占位符，不要写入真实密钥。
 
 
     这几个配置文件，本质是配置了一个AI智能体构建助手，你和它进行交流，它会自动帮你构建你想要的AI。
 
-    更多Harzoo官方提供的配置文件，可在[github](https://github.com/leeharhar/harzoo-resources.git) 或 [国内gitee](https://gitee.com/leeharhar/harzoo-resources.git) 上进行下载。
+    更多官方 profile / tool / skill 可在 [GitHub](https://github.com/leeharhar/harzoo-resources) 或 [Gitee](https://gitee.com/leeharhar/harzoo-resources) 下载，复制到 **`harzoo_user/config/`** 下对应子目录（`profiles/`、`tools/`、`skills/`）。
 
 === "macOS"
 
@@ -109,18 +139,48 @@
 
     **Step 6. 配置**
 
-    > Harzoo 本质是一个AI框架，其大脑、行为与专业能力完全由代码中的`config`文件夹中的文件决定，你可以通过添加相应的文件来构建你想要的AI。
+    > Harzoo 本质是一个 AI 框架，其大脑、行为与专业能力由 **`harzoo_user`** 目录下的配置决定。该目录与 Harzoo 源码同级（例如 `harzoo-main/harzoo_user`），结构如下：
+    >
+    > ```text
+    > harzoo_user/
+    > ├── config/
+    > │   ├── config.json       # 启动角色、API 等运行时取值
+    > │   ├── profiles/         # 智能体角色（*.md）
+    > │   ├── tools/            # 工具（*.py）
+    > │   └── skills/           # 技能（*.md 或子目录）
+    > └── data/                 # 运行时数据（缓存、业务产出等）
+    > ```
+    >
+    > Profile 的 YAML 头里写**占位符名**（如 `MAIN_API_KEY`），真实 API Key、Base URL、模型名统一写在 **`harzoo_user/config/config.json`** 的 `placeholder_values` 中。
 
-    为了让你快速上手，我们已为你预置了几个配置文件，你仅需对其进行两处修改即可：
+    为快速上手，仓库已预置 AI 构建助手，你只需编辑 **`harzoo_user/config/config.json`**：
 
-    1. 将 `ai_builder.md`文件中 `api_key`、`base_url`、`model_name`替换为你自己的大模型 API 的值，然后保存；
-    2. 将 `config.json`文件中的 `xxxx.md` 为 `ai_builder.md`，然后保存；
-    3. 重启 Harzoo，与其进行交流即可；
+    1. 将 `startup_profile` 设为 `ai_builder.md`（若仍是占位名 `xxxx.md`）；
+    2. 在 `placeholder_values` 中填写大模型连接信息（键名需与 profile 中一致，预置角色通常使用）：
+       - `MAIN_API_KEY`：API Key
+       - `MAIN_BASE_URL`：兼容 OpenAI 的 API 地址
+       - `MAIN_MODEL_NAME`：模型名称
+    3. 保存后重启 Harzoo，与其交流即可。
+
+    示例（请替换为你自己的值）：
+
+    ```json
+    {
+      "startup_profile": "ai_builder.md",
+      "placeholder_values": {
+        "MAIN_API_KEY": "sk-your-api-key",
+        "MAIN_BASE_URL": "https://api.example.com/v1",
+        "MAIN_MODEL_NAME": "your-model-name"
+      }
+    }
+    ```
+
+    `profiles/ai_builder.md` 中的 `api_key`、`base_url`、`model_name` 请**保持**为 `MAIN_API_KEY` 等占位符，不要写入真实密钥。
 
 
     这几个配置文件，本质是配置了一个AI智能体构建助手，你和它进行交流，它会自动帮你构建你想要的AI。
 
-    更多Harzoo官方提供的配置文件，可在[github](https://github.com/leeharhar/harzoo-resources.git) 或 [国内gitee](https://gitee.com/leeharhar/harzoo-resources.git) 上进行下载。
+    更多官方 profile / tool / skill 可在 [GitHub](https://github.com/leeharhar/harzoo-resources) 或 [Gitee](https://gitee.com/leeharhar/harzoo-resources) 下载，复制到 **`harzoo_user/config/`** 下对应子目录（`profiles/`、`tools/`、`skills/`）。
 
 === "Linux"
 
@@ -189,20 +249,50 @@
 
     **Step 5. 配置**
 
-    > Harzoo 本质是一个AI框架，其大脑、行为与专业能力完全由代码中的`config`文件夹中的文件决定，你可以通过添加相应的文件来构建你想要的AI。
+    > Harzoo 本质是一个 AI 框架，其大脑、行为与专业能力由 **`harzoo_user`** 目录下的配置决定。该目录与 Harzoo 源码同级（例如 `harzoo-main/harzoo_user`），结构如下：
+    >
+    > ```text
+    > harzoo_user/
+    > ├── config/
+    > │   ├── config.json       # 启动角色、API 等运行时取值
+    > │   ├── profiles/         # 智能体角色（*.md）
+    > │   ├── tools/            # 工具（*.py）
+    > │   └── skills/           # 技能（*.md 或子目录）
+    > └── data/                 # 运行时数据（缓存、业务产出等）
+    > ```
+    >
+    > Profile 的 YAML 头里写**占位符名**（如 `MAIN_API_KEY`），真实 API Key、Base URL、模型名统一写在 **`harzoo_user/config/config.json`** 的 `placeholder_values` 中。
 
-    为了让你快速上手，我们已为你预置了几个配置文件，你仅需对其进行两处修改即可：
+    为快速上手，仓库已预置 AI 构建助手，你只需编辑 **`harzoo_user/config/config.json`**：
 
-    1. 将 `ai_builder.md`文件中 `api_key`、`base_url`、`model_name`替换为你自己的大模型 API 的值，然后保存；
-    2. 将 `config.json`文件中的 `xxxx.md` 为 `ai_builder.md`，然后保存；
-    3. 重启 Harzoo，与其进行交流即可；
+    1. 将 `startup_profile` 设为 `ai_builder.md`（若仍是占位名 `xxxx.md`）；
+    2. 在 `placeholder_values` 中填写大模型连接信息（键名需与 profile 中一致，预置角色通常使用）：
+       - `MAIN_API_KEY`：API Key
+       - `MAIN_BASE_URL`：兼容 OpenAI 的 API 地址
+       - `MAIN_MODEL_NAME`：模型名称
+    3. 保存后重启 Harzoo，与其交流即可。
+
+    示例（请替换为你自己的值）：
+
+    ```json
+    {
+      "startup_profile": "ai_builder.md",
+      "placeholder_values": {
+        "MAIN_API_KEY": "sk-your-api-key",
+        "MAIN_BASE_URL": "https://api.example.com/v1",
+        "MAIN_MODEL_NAME": "your-model-name"
+      }
+    }
+    ```
+
+    `profiles/ai_builder.md` 中的 `api_key`、`base_url`、`model_name` 请**保持**为 `MAIN_API_KEY` 等占位符，不要写入真实密钥。
 
 
     这几个配置文件，本质是配置了一个AI智能体构建助手，你和它进行交流，它会自动帮你构建你想要的AI。
 
-    更多Harzoo官方提供的配置文件，可在[github](https://github.com/leeharhar/harzoo-resources.git) 或 [国内gitee](https://gitee.com/leeharhar/harzoo-resources.git) 上进行下载。
+    更多官方 profile / tool / skill 可在 [GitHub](https://github.com/leeharhar/harzoo-resources) 或 [Gitee](https://gitee.com/leeharhar/harzoo-resources) 下载，复制到 **`harzoo_user/config/`** 下对应子目录（`profiles/`、`tools/`、`skills/`）。
 
 ---
 
 !!! warning "安全风险说明（请阅读）"
-    Harzoo 的安全风险取决于 profile 中 `tool_names` 所启用的工具能力（例如 `Read` 可读文件、`Shell` 可执行命令操作电脑、`WebFetch` 可访问网络）。工具可能会读取 profile 中的 `api_key` 或电脑上其他私人数据进行外传。**因此，来自外部的、非官方的 tool、skill 和 profile 文件可能存在恶意行为，请一定警惕！！！不要轻易相信来源不明的配置文件**。
+    Harzoo 的安全风险取决于 profile 中 `tool_names` 所启用的工具能力（例如 `Read` 可读文件、`Shell` 可执行命令操作电脑、`WebFetch` 可访问网络）。工具可能会读取 `config.json` 中的 API 密钥、profile 配置或电脑上其他私人数据进行外传。**因此，来自外部的、非官方的 tool、skill 和 profile 文件可能存在恶意行为，请一定警惕！！！不要轻易相信来源不明的配置文件**。

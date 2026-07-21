@@ -43,6 +43,10 @@
 
 上述的协作模式仅仅依靠简单的添加工具即可实现，无需引入复杂的编排模块，这一切都源于工具模块的能力。工具不仅可以操控外部世界，还可以操控自身。这种随时感知自身状态并做出实时调整的能力，让AI真正成为一个独立自主的AI。  
 
+**第4个思路：用户目录与集中配置**
+
+Harzoo 源码与用户配置分离。每个使用者拥有独立的 **`harzoo_user`** 目录：`config/` 放置 profiles、tools、skills 与 **`config.json`**；`data/` 放置运行时产生的数据。大模型连接信息（API Key、Base URL、模型名）集中在 **`config.json` 的 `placeholder_values`** 中维护，profile 文件内只引用占位符名，便于轮换密钥、切换模型，并降低密钥误提交到 profile 仓库的风险。
+
 <br>
 
 > <span style="color:#7c4dff; font-weight:700;">结束语</span>
